@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Task Analyzer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Smart Task Analyzer</h1>
+            <p>Prioritize your work intelligently.</p>
+        </header>
+
+        <section class="input-section">
+            <div class="card">
+                <h2>Add New Task</h2>
+                <form id="taskForm">
+                    <div class="form-group">
+                        <label>Task Title</label>
+                        <input type="text" id="title" placeholder="e.g., Fix Login Bug" required>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="form-group">
+                            <label>Due Date</label>
+                            <input type="date" id="dueDate">
+                        </div>
+                        <div class="form-group">
+                            <label>Effort (Hours)</label>
+                            <input type="number" id="hours" min="0.5" step="0.5" placeholder="2.0" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Importance (1-10)</label>
+                            <input type="number" id="importance" min="1" max="10" value="5" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Add to List</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>Task Staging Area</h2>
+                <p>Tasks waiting to be analyzed:</p>
+                <ul id="stagingList" class="staging-list">
+                    </ul>
+                <button id="analyzeBtn" class="btn-action">✨ Analyze & Prioritize Tasks</button>
+            </div>
+        </section>
+
+        <section class="output-section">
+            <div class="controls">
+                <h2>Prioritized Results</h2>
+                <div class="sort-control">
+                    <label>Strategy:</label>
+                    <select id="sortStrategy">
+                        <option value="smart">🤖 Smart Balance (AI)</option>
+                        <option value="fastest">⚡ Fastest Wins (Low Effort)</option>
+                        <option value="impact">💥 High Impact (Importance)</option>
+                        <option value="deadline">📅 Deadline Driven</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div id="resultsList" class="results-grid">
+                </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
